@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="DieCastBazar — Azərbaycanda Hot Wheels, Matchbox, Majorette diecast alqı satqı">
+<meta name="keywords" content="DieCastBazar, Hot Wheels, Matchbox, diecast, Azərbaycan, alqı satqı">
+<meta property="og:title" content="DieCastBazar — Diecast Alqı Satqı">
+<meta property="og:description" content="Azərbaycanda ən böyük diecast alqı-satqı platforması">
+<meta property="og:type" content="website">
+<title>DieCastBazar — Azərbaycanda Diecast Alqı Satqı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://hotwheels-2bb03-default-rtdb.firebaseio.com">
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet"></noscript>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, remove, set, get } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+  const cfg = {
+    apiKey:"AIzaSyAAc2Qewqd0evZBH8uItvkcXYDHWqO-FTw",
+    authDomain:"hotwheels-2bb03.firebaseapp.com",
+    databaseURL:"https://hotwheels-2bb03-default-rtdb.firebaseio.com",
+    projectId:"hotwheels-2bb03",
+    storageBucket:"hotwheels-2bb03.firebasestorage.app",
+    messagingSenderId:"722917552733",
+    appId:"1:722917552733:web:3aae059b5d3ae15c4013b4"
+  };
+  try {
+    const app = initializeApp(cfg);
+    const db = getDatabase(app);
+    window._db=db; window._ref=ref; window._push=push;
+    window._onValue=onValue; window._remove=remove;
+    window._dbSet=set; window._dbGet=get; window._fbOK=true;
+  } catch(e){ window._fbOK=false; }
+  document.dispatchEvent(new Event('fbReady'));
+</script>
+
+<style>
+/* ── VARIABLES ── */
+:root {
+  --bg:#080810; --bg2:#0F0F1A; --card:#13131F; --card2:#1C1C2E;
+  --border:#2A2A40; --text:#F0F0FF; --text2:#B0B0CC; --muted:#666688;
+  --red:#E8000D; --orange:#FF6B00; --yellow:#FFD100; --green:#00E676; --blue:#4488FF;
+  --r:14px; --transition:0.2s ease;
+}
+[data-theme="light"] {
+  --bg:#F2F2FA; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#F5F5FC;
+  --border:#DDDDF0; --text:#111130; --text2:#444466; --muted:#9999BB;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;
+  min-height:100vh;overflow-x:hidden;touch-action:pan-y;}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(160deg,#08081A,#120010,#08081A);
+  border-bottom:2px solid var(--red);
+  padding:10px 12px 8px; position:sticky; top:0; z-index:100;
+}
+[data-theme="light"] header{background:linear-gradient(160deg,#fff,#fff8ff,#fff)}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-flame{font-size:26px;animation:flicker 2s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes flicker{
+  0%{filter:drop-shadow(0 0 5px #FF6B00);transform:scaleY(1) rotate(-1deg)}
+  50%{filter:drop-shadow(0 0 12px #FFD100);transform:scaleY(1.06) rotate(1deg)}
+  100%{filter:drop-shadow(0 0 7px #FF6B00);transform:scaleY(.97)}
+}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;
+  background:linear-gradient(90deg,#FF3333,#FF6B00,#FFD100,#FF6B00,#FF3333);
+  background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 2.5s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:250%}}
+.logo-sub{font-size:9px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:2px}
+
+.hdr-right{display:flex;align-items:center;gap:6px}
+.ig-wrap{display:flex;flex-direction:column;gap:3px}
+.ig-btn{display:flex;align-items:center;gap:4px;text-decoration:none;
+  background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+  border-radius:7px;padding:3px 7px}
+.ig-btn span{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:#fff;font-weight:600}
+.theme-btn{width:30px;height:30px;background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.user-pill{display:flex;align-items:center;gap:6px;background:var(--card2);
+  border:1.5px solid var(--border);border-radius:20px;padding:4px 10px 4px 4px;
+  cursor:pointer;transition:border-color var(--transition);min-width:0;max-width:110px}
+.user-pill:hover{border-color:var(--orange)}
+.user-av{width:26px;height:26px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:13px;color:#fff}
+.user-nm{font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-crown{font-size:12px;margin-left:2px}
+.live-dot-wrap{display:flex;align-items:center;gap:4px;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  color:var(--green);letter-spacing:1px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:pulse-dot 1.5s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+.search-row{display:flex;gap:7px}
+.s-wrap{flex:1;position:relative}
+.s-wrap input{width:100%;background:rgba(255,255,255,.05);border:1.5px solid var(--border);
+  border-radius:10px;padding:10px 12px 10px 36px;color:var(--text);font-size:14px;outline:none;
+  transition:border-color var(--transition)}
+[data-theme="light"] .s-wrap input{background:rgba(0,0,0,.04)}
+.s-wrap input:focus{border-color:var(--orange)}
+.s-wrap input::placeholder{color:var(--muted)}
+.s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.btn-add{background:linear-gradient(135deg,var(--red),var(--orange));
+  border:none;border-radius:10px;padding:0 14px;
+  color:#fff;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;
+  cursor:pointer;white-space:nowrap;transition:opacity var(--transition);
+  box-shadow:0 4px 14px rgba(232,0,13,.3)}
+.btn-add:active{opacity:.85}
+
+/* ── FILTER BARS ── */
+.filter-section{background:var(--card);border-bottom:1px solid var(--border)}
+.chip-row{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);
+  background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:.5px;cursor:pointer;transition:all var(--transition)}
+.chip.active{background:linear-gradient(135deg,var(--red),var(--orange));
+  border-color:transparent;color:#fff}
+.chip:hover:not(.active){border-color:var(--orange);color:var(--orange)}
+.sort-row{display:flex;align-items:center;gap:7px;padding:5px 12px 8px;
+  font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--muted)}
+.sort-chip{padding:3px 10px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;cursor:pointer;transition:all var(--transition)}
+.sort-chip.active{border-color:var(--orange);color:var(--orange)}
+
+/* ── STATS BAR ── */
+.stats-bar{display:flex;gap:0;background:var(--bg2);border-bottom:1px solid var(--border)}
+.stat-item{flex:1;padding:7px 8px;text-align:center;border-right:1px solid var(--border);
+  font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--muted)}
+.stat-item:last-child{border-right:none}
+.stat-item span{color:var(--orange);font-weight:600}
+
+/* ── ADS GRID ── */
+.ads-wrap{padding:10px 10px 90px}
+.ads-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:500px){.ads-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:768px){.ads-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* ── AD CARD ── */
+.ad-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:border-color var(--transition),transform var(--transition);
+  animation:fadeUp .25s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ad-card:active{transform:scale(.98)}
+.ad-card.mine{border-color:rgba(255,107,0,.4)}
+.ad-card.sold{opacity:.6}
+.ad-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg)}
+.ad-img-wrap img{width:100%;height:100%;object-fit:cover;loading:lazy;decoding:async}
+.ad-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:32px}
+.badge{position:absolute;top:5px;left:5px;font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;letter-spacing:1px;padding:2px 7px;border-radius:5px;font-weight:700}
+.badge-new{background:var(--green);color:#000}
+.badge-mine{background:var(--orange);color:#fff}
+.badge-sold{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.75);
+  color:#fff;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:14px;
+  letter-spacing:2px;padding:4px 0;}
+.fav-btn{position:absolute;top:5px;right:5px;width:26px;height:26px;
+  background:rgba(0,0,0,.55);border:none;border-radius:50%;font-size:13px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  ;transition:transform var(--transition)}
+.fav-btn:active{transform:scale(1.3)}
+.fav-btn.on{background:rgba(232,0,13,.7)}
+.views-badge{position:absolute;bottom:5px;right:5px;background:rgba(0,0,0,.55);
+  color:rgba(255,255,255,.8);font-size:9px;padding:2px 5px;border-radius:8px;
+  font-family:'Barlow Condensed',sans-serif;}
+.ad-body{padding:8px 9px 10px}
+.ad-cat{font-size:9px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;
+  letter-spacing:.5px;margin-bottom:3px}
+.ad-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;
+  line-height:1.2;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ad-price{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--orange);letter-spacing:1px}
+.ad-price.sold-p{text-decoration:line-through;opacity:.5}
+.ad-time{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ── SKELETON ── */
+.sk-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden}
+.sk-img{aspect-ratio:1;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);
+  background-size:200% 100%;animation:sk-shine 1.4s infinite}
+.sk-body{padding:9px}
+.sk-line{border-radius:5px;margin-bottom:7px;
+  background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);
+  background-size:200% 100%;animation:sk-shine 1.4s infinite}
+.sk-line.t{height:13px;width:80%}.sk-line.p{height:17px;width:50%}.sk-line.d{height:9px;width:40%;margin-bottom:0}
+@keyframes sk-shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ── EMPTY STATE ── */
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty-icon{font-size:50px;display:block;margin-bottom:12px}
+.empty h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;color:var(--text);margin-bottom:6px}
+
+/* ── MODALS ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;
+  display:none;align-items:flex-end;}
+.overlay.open{display:flex}
+.sheet{background:var(--card2);border-radius:22px 22px 0 0;
+  border-top:2.5px solid var(--orange);width:100%;
+  max-height:92vh;overflow-y:auto;
+  animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 16px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;
+  color:var(--orange);margin-bottom:16px;padding:0 16px}
+.modal-body{padding:0 16px 32px}
+
+/* FORM */
+.fg{margin-bottom:13px}
+.fg label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:11px;
+  letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.fg label .req{color:var(--red)}
+.fi{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);
+  border-radius:10px;padding:11px 13px;color:var(--text);font-size:15px;outline:none;
+  transition:border-color var(--transition)}
+[data-theme="light"] .fi{background:rgba(0,0,0,.03)}
+.fi:focus{border-color:var(--orange)}
+.fi::placeholder{color:var(--muted)}
+select.fi{cursor:pointer}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--red),var(--orange));
+  border:none;border-radius:12px;padding:14px;color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;
+  cursor:pointer;transition:opacity var(--transition);margin-top:4px;
+  box-shadow:0 4px 16px rgba(232,0,13,.3)}
+.btn-main:active{opacity:.85}
+.btn-main:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{width:100%;background:transparent;border:1.5px solid var(--border);
+  border-radius:11px;padding:11px;color:var(--muted);
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-sec:hover{border-color:var(--muted);color:var(--text)}
+.btn-danger{width:100%;background:rgba(232,0,13,.1);border:1.5px solid rgba(232,0,13,.3);
+  border-radius:11px;padding:11px;color:var(--red);
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;cursor:pointer;
+  transition:background var(--transition);margin-top:8px}
+.btn-danger:hover{background:rgba(232,0,13,.2)}
+
+/* PHOTO UPLOAD */
+.upload-area{border:2px dashed var(--border);border-radius:12px;padding:20px;
+  text-align:center;cursor:pointer;transition:border-color var(--transition);margin-bottom:10px}
+.upload-area:hover{border-color:var(--orange)}
+.upload-area p{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--muted);margin-top:6px}
+.thumbs-wrap{display:none;margin-bottom:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:68px;height:68px;border-radius:9px;overflow:hidden;
+  border:2px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb-del{position:absolute;top:2px;right:2px;width:18px;height:18px;
+  background:rgba(232,0,13,.85);border:none;border-radius:50%;
+  color:#fff;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.thumb.main-th{border-color:var(--orange)}
+.main-lbl{position:absolute;bottom:0;left:0;right:0;background:rgba(255,107,0,.8);
+  font-size:8px;text-align:center;color:#fff;padding:1px 0;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+
+/* ── DETAIL MODAL ── */
+.detail-sheet{background:var(--card2);border-radius:22px 22px 0 0;
+  border-top:2.5px solid var(--orange);width:100%;max-height:94vh;overflow-y:auto;
+  animation:slideUp .3s cubic-bezier(.16,1,.3,1)}
+.gal-wrap{position:relative;background:var(--bg)}
+.gal-main{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--bg);cursor:pointer}
+.gal-ph{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
+  font-size:56px;background:var(--bg)}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;background:rgba(0,0,0,.6);border:none;border-radius:50%;
+  color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+.gal-nav.prev{left:8px}.gal-nav.next{right:8px}
+.gal-dots{display:flex;justify-content:center;gap:5px;padding:8px 0}
+.gal-dot{width:7px;height:7px;border-radius:50%;background:var(--border);
+  cursor:pointer;transition:background var(--transition)}
+.gal-dot.on{background:var(--orange)}
+.gal-thumbs{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
+.gal-thumbs::-webkit-scrollbar{display:none}
+.gal-thumb{width:50px;height:50px;border-radius:7px;overflow:hidden;
+  border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:border-color var(--transition)}
+.gal-thumb.on{border-color:var(--orange)}
+.gal-thumb img{width:100%;height:100%;object-fit:cover}
+.det-body{padding:14px 14px 10px}
+.det-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;
+  line-height:1.2;margin-bottom:6px}
+.det-price{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--orange);
+  letter-spacing:2px;margin-bottom:12px}
+.det-meta{background:rgba(255,255,255,.03);border-radius:11px;padding:12px;margin-bottom:12px}
+[data-theme="light"] .det-meta{background:rgba(0,0,0,.04)}
+.det-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.det-row:last-child{margin-bottom:0}
+.det-row .lbl{color:var(--muted)}.det-row .val{color:var(--text);font-weight:500}
+.det-row .val.link-val{color:var(--orange);cursor:pointer}
+.exp-bar{background:rgba(255,255,255,.07);border-radius:5px;height:5px;overflow:hidden;margin-bottom:14px}
+[data-theme="light"] .exp-bar{background:rgba(0,0,0,.08)}
+.exp-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green),var(--yellow))}
+
+/* ACTION BUTTONS */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.act-btn{padding:10px 6px;border-radius:10px;border:1.5px solid var(--border);
+  background:transparent;color:var(--text2);font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;cursor:pointer;text-align:center;transition:all var(--transition)}
+.act-btn:hover{border-color:var(--orange);color:var(--orange)}
+.act-btn.fav-a{border-color:rgba(232,0,13,.4);color:var(--red)}
+.act-btn.fav-a.on{background:rgba(232,0,13,.12)}
+.act-btn.grn{border-color:rgba(0,230,118,.4);color:var(--green)}
+.act-btn.ylw{border-color:rgba(255,209,0,.4);color:var(--yellow)}
+
+/* COMMENTS */
+.cmts-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;
+  letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.cmt-item{display:flex;gap:9px;margin-bottom:12px;animation:fadeUp .2s ease}
+.cmt-av{width:28px;height:28px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:13px;color:#fff}
+.cmt-body{flex:1}
+.cmt-author{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--orange);font-weight:600}
+.cmt-text{font-size:13px;color:var(--text2);margin-top:2px;line-height:1.5}
+.cmt-time{font-size:10px;color:var(--muted);margin-top:2px}
+.cmt-row{display:flex;gap:7px;margin-top:10px}
+.cmt-input{flex:1;background:rgba(255,255,255,.04);border:1.5px solid var(--border);
+  border-radius:9px;padding:9px 11px;color:var(--text);font-size:13px;outline:none;
+  transition:border-color var(--transition)}
+[data-theme="light"] .cmt-input{background:rgba(0,0,0,.03)}
+.cmt-input:focus{border-color:var(--orange)}
+.cmt-input::placeholder{color:var(--muted)}
+.cmt-send{width:38px;height:38px;background:linear-gradient(135deg,var(--red),var(--orange));
+  border:none;border-radius:9px;font-size:16px;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center}
+
+/* ── AUTH OVERLAY ── */
+#authOverlay{position:fixed;inset:0;background:linear-gradient(160deg,#08081A,#120010,#08081A);
+  z-index:500;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#authOverlay.open{display:flex}
+.auth-box{width:100%;max-width:380px;background:var(--card2);border-radius:22px;
+  border:2px solid rgba(232,0,13,.3);padding:24px;animation:fadeUp .3s ease}
+.auth-logo{text-align:center;margin-bottom:20px}
+.auth-logo .flame{font-size:40px;display:block;animation:flicker 2s ease-in-out infinite alternate}
+.auth-logo .name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;
+  background:linear-gradient(90deg,#FF3333,#FF6B00,#FFD100);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:4px}
+.auth-logo .sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;
+  color:var(--muted);letter-spacing:2px}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:18px}
+.auth-tab{flex:1;padding:10px;background:transparent;border:none;
+  color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:15px;
+  letter-spacing:.5px;cursor:pointer;transition:all var(--transition);
+  border-bottom:2px solid transparent}
+.auth-tab.on{color:var(--orange);border-bottom-color:var(--orange)}
+.auth-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
+.code-box{background:rgba(255,209,0,.08);border:2px solid rgba(255,209,0,.3);
+  border-radius:12px;padding:16px;text-align:center;margin-bottom:16px}
+.code-lbl{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--muted);
+  letter-spacing:1px;margin-bottom:8px}
+.code-val{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:6px;color:var(--yellow)}
+.code-warn{font-size:11px;color:var(--orange);margin-top:10px;line-height:1.5}
+
+/* ── PROFILE MODAL ── */
+.profile-cover{height:90px;background:linear-gradient(135deg,#1a0010,#2d0a00,#1a1a00);
+  position:relative;overflow:hidden}
+.profile-cover::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,0,13,.25),rgba(255,107,0,.2),rgba(255,209,0,.1))}
+.profile-cover-pattern{position:absolute;inset:0;opacity:.07;
+  background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
+  background-size:12px 12px}
+.profile-hdr{padding:0 14px 14px;position:relative;border-bottom:1px solid var(--border)}
+.profile-av-wrap{position:relative;display:inline-block;margin-top:-28px;margin-bottom:8px}
+.profile-av{width:56px;height:56px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;
+  box-shadow:0 0 0 3px var(--card2),0 0 18px rgba(232,0,13,.4);
+  border:2px solid rgba(232,0,13,.5)}
+.profile-av.admin-av{background:linear-gradient(135deg,#FFD100,#FF6B00);
+  border-color:rgba(255,209,0,.5);box-shadow:0 0 0 3px var(--card2),0 0 18px rgba(255,209,0,.4)}
+.profile-av-badge{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;
+  background:var(--green);border-radius:50%;border:2px solid var(--card2);
+  display:flex;align-items:center;justify-content:center;font-size:9px}
+.profile-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:.3px}
+.profile-badge-me{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  background:rgba(68,136,255,.15);color:var(--blue);border:1px solid rgba(68,136,255,.3);
+  border-radius:6px;padding:2px 7px;letter-spacing:.5px}
+.profile-badge-admin{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  background:rgba(255,209,0,.15);color:var(--yellow);border:1px solid rgba(255,209,0,.3);
+  border-radius:6px;padding:2px 7px;letter-spacing:.5px}
+.profile-meta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px}
+.profile-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--border)}
+
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border-bottom:1px solid var(--border)}
+.pstat{padding:12px 4px;text-align:center;border-right:1px solid var(--border);position:relative}
+.pstat:last-child{border-right:none}
+.pstat .pn{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--orange);line-height:1}
+.pstat .pl{font-family:'Barlow Condensed',sans-serif;font-size:9px;color:var(--muted);
+  letter-spacing:.5px;margin-top:3px;text-transform:uppercase}
+.pstat .pico{font-size:13px;display:block;margin-bottom:3px}
+
+/* Profile Tabs */
+.profile-tabs{display:flex;border-bottom:2px solid var(--border);background:var(--card2)}
+.ptab{flex:1;padding:10px 6px;background:transparent;border:none;
+  color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  letter-spacing:.5px;cursor:pointer;transition:all var(--transition);
+  border-bottom:2px solid transparent;margin-bottom:-2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ptab .ptab-ico{font-size:16px}
+.ptab.on{color:var(--orange);border-bottom-color:var(--orange)}
+.ptab:hover:not(.on){color:var(--text2)}
+
+/* Profile Tab Panels */
+.ptab-panel{display:none;padding:12px 12px 32px}
+.ptab-panel.on{display:block}
+
+/* Profile Ads Grid */
+.profile-ads-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.profile-empty{text-align:center;padding:36px 20px;color:var(--muted)}
+.profile-empty-ico{font-size:36px;display:block;margin-bottom:8px}
+
+/* Comments in Profile */
+.profile-cmts-list{display:flex;flex-direction:column;gap:10px}
+.profile-cmt-card{background:var(--card);border:1px solid var(--border);
+  border-radius:11px;padding:11px 13px;animation:fadeUp .2s ease}
+.profile-cmt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.profile-cmt-ad-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;
+  font-weight:600;color:var(--orange);cursor:pointer;line-height:1.2}
+.profile-cmt-ad-name:hover{text-decoration:underline}
+.profile-cmt-time{font-size:10px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.profile-cmt-author{font-size:11px;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.profile-cmt-author-dot{width:4px;height:4px;border-radius:50%;background:var(--border)}
+.profile-cmt-text{font-size:13px;color:var(--text2);line-height:1.5}
+.profile-cmt-takas{background:rgba(0,230,118,.06);border-color:rgba(0,230,118,.2);color:var(--green)}
+
+/* Offers/Takas in Profile */
+.profile-offer-card{background:var(--card);border:1.5px solid rgba(0,230,118,.25);
+  border-radius:11px;padding:12px 13px;animation:fadeUp .2s ease;margin-bottom:10px}
+.profile-offer-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.profile-offer-ico{width:32px;height:32px;background:rgba(0,230,118,.12);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.profile-offer-adname{font-family:'Barlow Condensed',sans-serif;font-size:14px;
+  font-weight:600;color:var(--text);line-height:1.2}
+.profile-offer-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.profile-offer-msg{font-size:13px;color:var(--text2);background:rgba(255,255,255,.03);
+  border-radius:8px;padding:8px 10px;line-height:1.5;border-left:2px solid var(--green)}
+[data-theme="light"] .profile-offer-msg{background:rgba(0,0,0,.04)}
+.profile-offer-time{font-size:10px;color:var(--muted);margin-top:6px;text-align:right}
+
+/* Profile actions */
+.profile-action-bar{padding:10px 14px;display:flex;gap:8px;border-bottom:1px solid var(--border)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ── EDIT MODAL ── */
+.sold-row{display:flex;align-items:center;justify-content:space-between;
+  padding:11px 13px;background:rgba(255,107,0,.06);
+  border:1.5px solid rgba(255,107,0,.2);border-radius:10px;margin-bottom:12px;
+  font-family:'Barlow Condensed',sans-serif;font-size:14px}
+.tog{width:44px;height:24px;background:var(--border);border:none;border-radius:12px;
+  position:relative;cursor:pointer;transition:background .3s}
+.tog.on{background:var(--orange)}
+.tog::after{content:'';position:absolute;top:3px;left:3px;
+  width:18px;height:18px;border-radius:50%;background:#fff;
+  transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog.on::after{transform:translateX(20px)}
+
+/* ── ADMIN PANEL ── */
+.admin-hdr{padding:16px 14px 12px;display:flex;align-items:center;gap:11px;
+  border-bottom:1px solid var(--border)}
+.admin-icon-box{width:44px;height:44px;background:linear-gradient(135deg,#FFD100,#FF6B00);
+  border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 0 16px rgba(255,209,0,.35)}
+.admin-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;
+  background:linear-gradient(90deg,var(--yellow),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.astat{padding:12px 6px;text-align:center;background:var(--card2)}
+.astat .an{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--yellow)}
+.astat .al{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--muted);letter-spacing:.5px}
+.a-search{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);
+  border-radius:9px;padding:9px 12px;color:var(--text);font-size:13px;outline:none;
+  margin-bottom:9px;transition:border-color var(--transition)}
+.a-search:focus{border-color:var(--yellow)}
+.a-search::placeholder{color:var(--muted)}
+.a-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.a-thumb{width:44px;height:44px;border-radius:7px;overflow:hidden;flex-shrink:0;
+  background:var(--bg);border:1px solid var(--border)}
+.a-thumb img{width:100%;height:100%;object-fit:cover}
+.a-info{flex:1;min-width:0}
+.a-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.a-del{width:32px;height:32px;background:rgba(232,0,13,.12);
+  border:1.5px solid rgba(232,0,13,.3);border-radius:7px;color:var(--red);
+  font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background var(--transition);flex-shrink:0}
+.a-del:hover{background:rgba(232,0,13,.25)}
+.u-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.u-av{width:36px;height:36px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--red),var(--orange));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:17px;color:#fff}
+.u-av.banned{background:var(--border);filter:grayscale(1)}
+.u-info{flex:1;min-width:0}
+.u-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600}
+.u-meta{font-size:10px;color:var(--muted);margin-top:1px}
+.ban-btn{padding:5px 11px;border-radius:7px;font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;cursor:pointer;transition:all var(--transition);border:1.5px solid;flex-shrink:0}
+.ban-btn.ban{border-color:rgba(232,0,13,.4);color:var(--red);background:rgba(232,0,13,.08)}
+.ban-btn.unban{border-color:rgba(0,230,118,.4);color:var(--green);background:rgba(0,230,118,.08)}
+
+/* ── LIGHTBOX ── */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:999;
+  display:none;align-items:center;justify-content:center}
+#lightbox.open{display:flex}
+.lb-img{max-width:95vw;max-height:85vh;object-fit:contain;border-radius:8px;
+  touch-action:pinch-zoom}
+.lb-close{position:absolute;top:14px;right:14px;width:36px;height:36px;
+  background:rgba(255,255,255,.1);border:none;border-radius:50%;
+  color:#fff;font-size:20px;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;background:rgba(255,255,255,.1);border:none;border-radius:50%;
+  color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-nav.lp{left:10px}.lb-nav.ln{right:10px}
+
+/* ── AUTH REQUIRED POPUP ── */
+#authPopup{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:400;
+  display:none;align-items:center;justify-content:center;padding:20px}
+#authPopup.open{display:flex}
+.popup-box{background:var(--card2);border-radius:18px;border:2px solid rgba(232,0,13,.3);
+  padding:24px;width:100%;max-width:320px;text-align:center;animation:fadeUp .25s ease}
+.popup-icon{font-size:42px;margin-bottom:12px;display:block}
+.popup-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;
+  color:var(--text);margin-bottom:8px}
+.popup-msg{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.popup-btns{display:flex;gap:8px}
+.popup-btns .btn-main{flex:1;padding:11px;font-size:16px}
+.popup-btns .btn-sec{flex:1;padding:11px;font-size:14px;margin-top:0}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--card2);border:1px solid var(--border);border-radius:50px;
+  padding:9px 18px;font-size:13px;color:var(--text);z-index:999;opacity:0;
+  transition:all .3s;white-space:nowrap;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.ok{border-color:var(--green);color:var(--green)}
+#toast.err{border-color:var(--red);color:#ff6666}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card2);
+  border-top:1px solid var(--border);display:flex;z-index:90;
+  padding-bottom:env(safe-area-inset-bottom)}
+.bnav-btn{flex:1;padding:10px 4px 8px;background:transparent;border:none;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:10px;
+  letter-spacing:.5px;transition:color var(--transition)}
+.bnav-btn.on{color:var(--orange)}
+.bnav-btn .ico{font-size:20px}
+.bnav-badge{background:var(--red);color:#fff;border-radius:10px;
+  font-size:9px;padding:1px 5px;position:absolute;top:6px;margin-left:12px}
+</style>
+</head>
+<body>
+
+<!-- AUTH OVERLAY -->
+<div id="authOverlay">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <span class="flame">🔥</span>
+      <div class="name">DieCastBazar</div>
+      <div class="sub">Alqı · Satqı · Kolleksiya</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tabReg" onclick="authTab('reg')">Qeydiyyat</button>
+      <button class="auth-tab" id="tabLogin" onclick="authTab('login')">Daxil ol</button>
+    </div>
+    <!-- REG STEP 1 -->
+    <div id="panelReg">
+      <div class="fg">
+        <label>Adınız <span class="req">*</span></label>
+        <input class="fi" id="rName" placeholder="Ad Soyad" maxlength="30" autocomplete="name">
+      </div>
+      <div class="fg">
+        <label>Telefon <span class="req">*</span></label>
+        <input class="fi" id="rPhone" type="tel" placeholder="050XXXXXXX" maxlength="20" autocomplete="tel">
+      </div>
+      <div class="fg">
+        <label>Öz kodunuzu seçin <span class="req">*</span></label>
+        <input class="fi" id="rCode" placeholder="Minimum 6 simvol" maxlength="20" autocomplete="off">
+      </div>
+      <button class="btn-main" id="btnReg" onclick="doReg()">QEYDİYYAT →</button>
+      <p class="auth-note">Eyni nömrə ilə yalnız bir hesab yaradıla bilər.</p>
+    </div>
+    <!-- REG STEP 2: CODE CONFIRM -->
+    <div id="panelCode" style="display:none">
+      <div class="code-box">
+        <div class="code-lbl">🔑 Seçdiyiniz kod</div>
+        <div class="code-val" id="codeShowVal">——</div>
+        <div class="code-warn">⚠️ Bu kodu unutmayın! Başqa cihazdan girişdə lazım olacaq.</div>
+      </div>
+      <button class="btn-main" onclick="confirmReg()">KODU YADDA SAXLADIM ✓</button>
+    </div>
+    <!-- LOGIN -->
+    <div id="panelLogin" style="display:none">
+      <div class="fg">
+        <label>Telefon <span class="req">*</span></label>
+        <input class="fi" id="lPhone" type="tel" placeholder="050XXXXXXX" maxlength="20" autocomplete="tel">
+      </div>
+      <div class="fg">
+        <label>Kodunuz <span class="req">*</span></label>
+        <input class="fi" id="lCode" placeholder="Qeydiyyatda seçdiyiniz kod" maxlength="20"
+          style="letter-spacing:3px;text-transform:uppercase" autocomplete="off">
+      </div>
+      <button class="btn-main" onclick="doLogin()">DAXİL OL →</button>
+      <p class="auth-note">Kodu unutmusunuzsa yeni qeydiyyatdan keçin.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH REQUIRED POPUP -->
+<div id="authPopup">
+  <div class="popup-box">
+    <span class="popup-icon">🔐</span>
+    <div class="popup-title">Giriş Tələb olunur</div>
+    <div class="popup-msg">Bu əməliyyat üçün hesabınıza daxil olmalısınız.</div>
+    <div class="popup-btns">
+      <button class="btn-main" onclick="closeAuthPopup();openAuth()">Daxil ol</button>
+      <button class="btn-sec" onclick="closeAuthPopup()">Bağla</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+<header>
+  <div class="hdr-row">
+    <a class="logo" href="#">
+      <span class="logo-flame">🔥</span>
+      <div>
+        <div class="logo-text">DieCastBazar</div>
+        <div class="logo-sub">Alqı · Satqı · Kolleksiya</div>
+      </div>
+    </a>
+    <div class="hdr-right">
+      <div class="ig-wrap">
+        <a class="ig-btn" href="https://instagram.com/die_cast_n1" target="_blank" rel="noopener">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>die_cast_n1</span>
+        </a>
+        <a class="ig-btn" href="https://www.instagram.com/164diecastazerbaijan?igsh=MW9kM2dwYW1mMndibA==" target="_blank" rel="noopener">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>1.64diecast</span>
+        </a>
+      </div>
+      <div class="live-dot-wrap"><div class="live-dot"></div>CANLI</div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <div class="user-pill" id="userPill" onclick="onUserPillClick()">
+        <div class="user-av" id="userAv">?</div>
+        <div class="user-nm" id="userNm">Giriş</div>
+      </div>
+      <button id="adminBtn" onclick="openAdmin()" style="display:none;background:linear-gradient(135deg,#FFD100,#FF6B00);border:none;border-radius:9px;width:30px;height:30px;font-size:16px;cursor:pointer">👑</button>
+    </div>
+  </div>
+  <div class="search-row">
+    <div class="s-wrap">
+      <span class="s-icon">🔍</span>
+      <input id="searchIn" placeholder="Model axtar... (Ferrari, RLC...)" oninput="applyFilters()" maxlength="80">
+    </div>
+    <button class="btn-add" onclick="onAddClick()">+ ELAN</button>
+  </div>
+</header>
+
+<!-- FILTERS -->
+<div class="filter-section">
+  <div class="chip-row" id="catBar">
+    <button class="chip on" onclick="setCat('')">Hamısı</button>
+    <button class="chip" onclick="setCat('Hot Wheels')">🔥 Hot Wheels</button>
+    <button class="chip" onclick="setCat('Matchbox')">📦 Matchbox</button>
+    <button class="chip" onclick="setCat('Majorette')">🏁 Majorette</button>
+    <button class="chip" onclick="setCat('Bburago')">🇮🇹 Bburago</button>
+    <button class="chip" onclick="setCat('Maisto')">🏎 Maisto</button>
+    <button class="chip" onclick="setCat('Digər')">📦 Digər</button>
+  </div>
+  <div class="chip-row" id="cityBar">
+    <button class="chip on" onclick="setCity('')">📍 Hamısı</button>
+    <button class="chip" onclick="setCity('Bakı')">Bakı</button>
+    <button class="chip" onclick="setCity('Sumqayıt')">Sumqayıt</button>
+    <button class="chip" onclick="setCity('Gəncə')">Gəncə</button>
+    <button class="chip" onclick="setCity('Lənkəran')">Lənkəran</button>
+    <button class="chip" onclick="setCity('Mingəçevir')">Mingəçevir</button>
+    <button class="chip" onclick="setCity('Naxçıvan')">Naxçıvan</button>
+  </div>
+  <div class="sort-row">
+    <span>Sırala:</span>
+    <button class="sort-chip on" id="srtNew" onclick="setSort('new')">🕒 Yeni</button>
+    <button class="sort-chip" id="srtCheap" onclick="setSort('cheap')">💰 Ucuz</button>
+    <button class="sort-chip" id="srtExp" onclick="setSort('exp')">💎 Baha</button>
+    <button class="sort-chip" id="srtViews" onclick="setSort('views')">👁 Baxış</button>
+    <button class="sort-chip" id="srtFav" onclick="toggleFavFilter()">❤️ Sevimli</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">Elanlar: <span id="stTotal">0</span></div>
+  <div class="stat-item">Bu gün: <span id="stToday">0</span></div>
+  <div class="stat-item">Mənim: <span id="stMine">0</span></div>
+</div>
+
+<!-- ADS -->
+<div class="ads-wrap">
+  <div class="ads-grid" id="adsGrid"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bnav-btn on" onclick="scrollTo(0,0)">
+    <span class="ico">🏠</span>Ana Səhifə
+  </button>
+  <button class="bnav-btn" onclick="onFavsNav()">
+    <span class="ico">❤️</span>Sevimli
+  </button>
+  <button class="bnav-btn" onclick="onAddClick()">
+    <span class="ico">➕</span>Elan Ver
+  </button>
+  <button class="bnav-btn" onclick="onProfileNav()">
+    <span class="ico">👤</span>Profil
+  </button>
+</div>
+
+</div><!-- /app -->
+
+<!-- ADD AD MODAL -->
+<div class="overlay" id="addModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="modal-title">🚗 Yeni Elan</div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>Model Adı <span class="req">*</span></label>
+        <input class="fi" id="adName" placeholder="Hot Wheels Ferrari F40..." maxlength="80">
+      </div>
+      <div class="fg">
+        <label>Qiymət (AZN) <span class="req">*</span></label>
+        <input class="fi" id="adPrice" type="number" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="fg">
+        <label>Kateqoriya <span class="req">*</span></label>
+        <select class="fi" id="adCat">
+          <option value="">— Seçin —</option>
+          <option>Hot Wheels</option><option>Matchbox</option>
+          <option>Majorette</option><option>Bburago</option>
+          <option>Maisto</option><option>Digər</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Şəhər</label>
+        <select class="fi" id="adCity">
+          <option value="">— Şəhər seçin —</option>
+          <option>Bakı</option><option>Sumqayıt</option><option>Gəncə</option>
+          <option>Lənkəran</option><option>Mingəçevir</option><option>Naxçıvan</option><option>Digər</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Əlaqə (istəyə bağlı)</label>
+        <input class="fi" id="adContact" placeholder="050XXXXXXX" maxlength="50">
+      </div>
+      <div class="fg">
+        <label>Qeyd (istəyə bağlı)</label>
+        <input class="fi" id="adNote" placeholder="Vəziyyəti, paketi, takas..." maxlength="150">
+      </div>
+      <!-- PHOTOS -->
+      <div class="fg">
+        <label>Şəkillər (max 8)</label>
+        <div class="upload-area" onclick="document.getElementById('photoIn').click()">
+          <div style="font-size:30px">📷</div>
+          <p>Şəkil əlavə edin</p>
+        </div>
+        <input type="file" id="photoIn" accept="image/*" multiple style="display:none" onchange="onPhotos(this)">
+        <div class="thumbs-wrap" id="thumbsWrap"><div class="thumbs" id="thumbsList"></div></div>
+      </div>
+      <button class="btn-main" id="btnAdd" onclick="submitAd()">ELAN YERLƏŞDİR</button>
+      <button class="btn-sec" onclick="closeAdd()">Ləğv et</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="detailModal">
+  <div class="detail-sheet" id="detailContent" style="background:var(--card2);border-radius:22px 22px 0 0;border-top:2.5px solid var(--orange);width:100%;max-height:94vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.16,1,.3,1)"></div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="overlay" id="profileModal">
+  <div id="profileContent" style="background:var(--card2);border-radius:22px 22px 0 0;border-top:2.5px solid var(--orange);width:100%;max-height:92vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.16,1,.3,1)"></div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="overlay" id="editModal">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="modal-title">✏️ Elanı Redaktə Et</div>
+    <div class="modal-body">
+      <div class="fg"><label>Model Adı <span class="req">*</span></label>
+        <input class="fi" id="eName"></div>
+      <div class="fg"><label>Qiymət (AZN) <span class="req">*</span></label>
+        <input class="fi" id="ePrice" type="number" min="0" step="0.01"></div>
+      <div class="fg"><label>Kateqoriya</label>
+        <select class="fi" id="eCat">
+          <option value="">— Seçin —</option>
+          <option>Hot Wheels</option><option>Matchbox</option>
+          <option>Majorette</option><option>Bburago</option>
+          <option>Maisto</option><option>Digər</option>
+        </select></div>
+      <div class="fg"><label>Əlaqə</label><input class="fi" id="eContact" maxlength="50"></div>
+      <div class="fg"><label>Qeyd</label><input class="fi" id="eNote" maxlength="150"></div>
+      <div class="sold-row">
+        <span>✅ Satıldı olaraq işarələ</span>
+        <button class="tog" id="eSoldTog" onclick="this.classList.toggle('on')"></button>
+      </div>
+      <input type="hidden" id="eId">
+      <button class="btn-main" onclick="saveEdit()">YADDA SAXLA</button>
+      <button class="btn-sec" onclick="closeOverlay('editModal')">Ləğv et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="overlay" id="adminModal">
+  <div id="adminContent" style="background:var(--card2);border-radius:22px 22px 0 0;border-top:2.5px solid var(--yellow,#FFD100);width:100%;max-height:92vh;overflow-y:auto;animation:slideUp .3s cubic-bezier(.16,1,.3,1)"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <button class="lb-nav lp" onclick="lbNav(-1)">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-nav ln" onclick="lbNav(1)">›</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+// ════════════════════════════════════════════════
+// CONSTANTS
+// ════════════════════════════════════════════════
+const ADMIN_PHONE = '0706637476';
+const CLOUD_NAME  = 'dzg8y912j';
+const UPLOAD_PRESET = 'diecastbazar';
+const ONE_MONTH   = 30*24*60*60*1000;
+const BANNED_WORDS = ['sik','amcıg','amcığ','sık','göt','got','sıkım','sikim','orospu','fahişə','pizd','xara'];
+
+// ════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════
+let currentUser = null;
+let allAds = [];
+let _appStarted = false;
+let useFirebase = false;
+let _filterCat = '', _filterCity = '', _sortMode = 'new', _favsOnly = false;
+let _photos = []; // base64 previews
+let _photoFiles = []; // actual File objects for Cloudinary
+let _pendingUser = null;
+let _detailPhotos = [], _detailIdx = 0;
+let _lbPhotos = [], _lbIdx = 0;
+
+// ════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtPrice(p){ const n=parseFloat(p||0); return n%1===0?n.toFixed(0):n.toFixed(2); }
+function timeAgo(ts){
+  const d=Date.now()-ts, m=60000, h=3600000, dy=86400000;
+  if(d<m) return 'İndicə';
+  if(d<h) return Math.floor(d/m)+' dəq əvvəl';
+  if(d<dy) return Math.floor(d/h)+' saat əvvəl';
+  return Math.floor(d/dy)+' gün əvvəl';
+}
+function hasBanned(s){ const l=s.toLowerCase(); return BANNED_WORDS.some(w=>l.includes(w)); }
+function showToast(msg,type='',dur=3000){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=''; t.classList.add('show');
+  if(type) t.classList.add(type==='success'?'ok':'err');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); }
+function openOverlay(id){ document.getElementById(id).classList.add('open'); }
+function requireAuth(cb){
+  if(currentUser){ cb(); return; }
+  openOverlay('authPopup');
+  window._pendingCb = cb;
+}
+function closeAuthPopup(){
+  closeOverlay('authPopup');
+  window._pendingCb = null;
+}
+
+// ════════════════════════════════════════════════
+// THEME
+// ════════════════════════════════════════════════
+function toggleTheme(){
+  const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('dcb_theme',t);
+  document.getElementById('themeBtn').textContent=t==='dark'?'🌙':'☀️';
+}
+function loadTheme(){
+  const t=localStorage.getItem('dcb_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('themeBtn');
+  if(btn) btn.textContent=t==='dark'?'🌙':'☀️';
+}
+
+// ════════════════════════════════════════════════
+// FAVS
+// ════════════════════════════════════════════════
+function getFavs(){ try{return JSON.parse(localStorage.getItem('dcb_favs')||'[]');}catch{return [];} }
+function saveFavs(a){ localStorage.setItem('dcb_favs',JSON.stringify(a)); }
+function isFav(id){ return getFavs().includes(id); }
+function toggleFav(id,e){
+  if(e) e.stopPropagation();
+  const f=getFavs(), i=f.indexOf(id);
+  if(i===-1) f.push(id); else f.splice(i,1);
+  saveFavs(f); applyFilters();
+  const fb=document.getElementById('detFavBtn');
+  if(fb){ const on=isFav(id); fb.textContent=on?'❤️ Sevimlidən çıxar':'🤍 Sevimlilərə əlavə et'; fb.classList.toggle('on',on); }
+}
+function toggleFavFilter(){
+  _favsOnly=!_favsOnly;
+  document.getElementById('srtFav').classList.toggle('on',_favsOnly);
+  applyFilters();
+}
+function onFavsNav(){
+  if(!_favsOnly){ _favsOnly=true; document.getElementById('srtFav').classList.add('on'); applyFilters(); }
+  scrollTo(0,0);
+}
+
+// ════════════════════════════════════════════════
+// BANNED USERS
+// ════════════════════════════════════════════════
+function getBanned(){ try{return JSON.parse(localStorage.getItem('dcb_banned')||'[]');}catch{return [];} }
+function saveBanned(a){ localStorage.setItem('dcb_banned',JSON.stringify(a)); }
+function isBanned(uid){ return getBanned().includes(uid); }
+
+// ════════════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════════════
+function loadUser(){
+  try{ const u=localStorage.getItem('dcb_user'); if(u) currentUser=JSON.parse(u); }catch{}
+}
+function saveUser(u){ localStorage.setItem('dcb_user',JSON.stringify(u)); }
+function openAuth(tab='reg'){
+  authTab(tab);
+  openOverlay('authOverlay');
+}
+function authTab(t){
+  document.getElementById('tabReg').classList.toggle('on',t==='reg');
+  document.getElementById('tabLogin').classList.toggle('on',t==='login');
+  document.getElementById('panelReg').style.display=t==='reg'?'block':'none';
+  document.getElementById('panelLogin').style.display=t==='login'?'block':'none';
+  document.getElementById('panelCode').style.display='none';
+}
+
+async function doReg(){
+  const name=document.getElementById('rName').value.trim();
+  const phone=document.getElementById('rPhone').value.trim();
+  const code=document.getElementById('rCode').value.trim();
+  if(!name){ showToast('⚠️ Adınızı daxil edin','err'); return; }
+  if(!phone){ showToast('⚠️ Telefon daxil edin','err'); return; }
+  if(code.length<6){ showToast('⚠️ Kod minimum 6 simvol olmalıdır','err'); return; }
+  if(hasBanned(name)){ showToast('🚫 Adda icazəsiz söz var','err'); return; }
+  const btn=document.getElementById('btnReg');
+  btn.disabled=true; btn.textContent='YOXLANILIR...';
+  // Check duplicate phone (skip for admin)
+  const isAdm = phone===ADMIN_PHONE;
+  if(!isAdm && useFirebase){
+    try{
+      const snap=await window._dbGet(window._ref(window._db,'users'));
+      if(snap.val()){
+        const exists=Object.values(snap.val()).some(u=>u.phone===phone);
+        if(exists){ showToast('⚠️ Bu nömrə artıq qeydiyyatdadır','err'); btn.disabled=false; btn.textContent='QEYDİYYAT →'; return; }
+      }
+    }catch{}
+  } else if(!isAdm){
+    try{
+      const stored=JSON.parse(localStorage.getItem('dcb_users')||'{}');
+      if(Object.values(stored).some(u=>u.phone===phone)){ showToast('⚠️ Bu nömrə artıq qeydiyyatdadır','err'); btn.disabled=false; btn.textContent='QEYDİYYAT →'; return; }
+    }catch{}
+  }
+  // Admin: delete old entry
+  if(isAdm && useFirebase){
+    try{
+      const snap=await window._dbGet(window._ref(window._db,'users'));
+      if(snap.val()) for(const [uid,u] of Object.entries(snap.val())) if(u.phone===ADMIN_PHONE) await window._remove(window._ref(window._db,'users/'+uid));
+    }catch{}
+  }
+  _pendingUser={name, phone, code: code.toUpperCase(), id:'u_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), isAdmin:isAdm};
+  document.getElementById('codeShowVal').textContent=code.toUpperCase();
+  document.getElementById('panelReg').style.display='none';
+  document.getElementById('panelCode').style.display='block';
+  btn.disabled=false; btn.textContent='QEYDİYYAT →';
+}
+
+async function confirmReg(){
+  if(!_pendingUser) return;
+  const u=_pendingUser;
+  if(useFirebase){
+    try{ await window._dbSet(window._ref(window._db,'users/'+u.id),{name:u.name,phone:u.phone,code:u.code,createdAt:Date.now(),isAdmin:u.isAdmin||false}); }catch{}
+  }
+  try{ const s=JSON.parse(localStorage.getItem('dcb_users')||'{}'); s[u.id]=u; localStorage.setItem('dcb_users',JSON.stringify(s)); }catch{}
+  currentUser=u; saveUser(u);
+  closeOverlay('authOverlay');
+  startApp();
+  showToast('✅ Xoş gəldiniz, '+u.name+'!','success');
+  if(window._pendingCb){ window._pendingCb(); window._pendingCb=null; }
+}
+
+async function doLogin(){
+  const phone=document.getElementById('lPhone').value.trim();
+  const code=document.getElementById('lCode').value.trim().toUpperCase();
+  if(!phone||!code){ showToast('⚠️ Məlumatları doldurun','err'); return; }
+  let found=null;
+  if(useFirebase){
+    try{
+      const snap=await window._dbGet(window._ref(window._db,'users'));
+      if(snap.val()) found=Object.entries(snap.val()).map(([id,u])=>({id,...u})).find(u=>u.phone===phone&&u.code===code);
+    }catch{}
+  }
+  if(!found){
+    try{
+      const s=JSON.parse(localStorage.getItem('dcb_users')||'{}');
+      found=Object.entries(s).map(([id,u])=>({id,...u})).find(u=>u.phone===phone&&u.code===code);
+    }catch{}
+  }
+  if(!found){ showToast('🚫 Nömrə və ya kod yanlışdır','err'); return; }
+  currentUser={id:found.id,name:found.name,phone:found.phone,code:found.code,isAdmin:found.phone===ADMIN_PHONE};
+  saveUser(currentUser);
+  closeOverlay('authOverlay');
+  startApp();
+  showToast('✅ Xoş gəldiniz!','success');
+  if(window._pendingCb){ window._pendingCb(); window._pendingCb=null; }
+}
+
+// ════════════════════════════════════════════════
+// APP START
+// ════════════════════════════════════════════════
+function startApp(){
+  if(currentUser?.phone===ADMIN_PHONE){ currentUser.isAdmin=true; saveUser(currentUser); }
+  if(currentUser && isBanned(currentUser.id) && !currentUser.isAdmin){
+    document.getElementById('authOverlay').innerHTML=`<div style="text-align:center;padding:40px 24px;color:var(--text)"><div style="font-size:60px;margin-bottom:16px">🚫</div><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--red);letter-spacing:2px">Hesabınız bloklanıb</div><div style="font-size:14px;color:var(--muted);margin-top:10px;line-height:1.7">Admin tərəfindən ban edildiniz.<br>Ətraflı məlumat üçün əlaqə saxlayın.</div></div>`;
+    openOverlay('authOverlay');
+    return;
+  }
+  closeOverlay('authOverlay');
+  updateUserUI();
+  if(!_appStarted) initData();
+}
+
+function updateUserUI(){
+  if(!currentUser){
+    document.getElementById('userAv').textContent='👤';
+    document.getElementById('userNm').textContent='Giriş';
+    return;
+  }
+  document.getElementById('userAv').textContent=currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('userNm').textContent=currentUser.name+(currentUser.isAdmin?' 👑':'');
+  if(currentUser.isAdmin) document.getElementById('adminBtn').style.display='flex';
+}
+
+function onUserPillClick(){
+  if(!currentUser){ openAuth(); return; }
+  openProfile(currentUser.id);
+}
+
+function onProfileNav(){
+  if(!currentUser){ openAuth(); return; }
+  openProfile(currentUser.id);
+}
+
+// ════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════
+function initData(){
+  if(_appStarted) return; _appStarted=true;
+  useFirebase = window._fbOK||false;
+  const cached=localStorage.getItem('dcb_ads_cache');
+  if(cached){ 
+    try{ 
+      allAds=JSON.parse(cached); 
+      if(allAds.length){ renderAds(allAds); updateStats(); }
+      else showSkeletons();
+    }catch{ showSkeletons(); } 
+  } else { showSkeletons(); }
+  if(useFirebase) loadFirebase(); else loadLocal();
+}
+
+function showSkeletons(n=6){
+  document.getElementById('adsGrid').innerHTML=Array.from({length:n},()=>`
+    <div class="sk-card"><div class="sk-img"></div>
+    <div class="sk-body"><div class="sk-line t"></div><div class="sk-line p"></div><div class="sk-line d"></div></div></div>`).join('');
+}
+
+function loadFirebase(){
+  // get() for instant first load
+  window._dbGet(window._ref(window._db,'ads')).then(snap=>{
+    processAdsSnap(snap);
+    // After first load, setup realtime listener
+    window._onValue(window._ref(window._db,'ads'), s=>processAdsSnap(s));
+  }).catch(()=>{
+    // Fallback: direct realtime
+    window._onValue(window._ref(window._db,'ads'), s=>processAdsSnap(s));
+  });
+}
+
+function processAdsSnap(snap){
+  const newAds=[];
+  const now=Date.now(), del=[];
+  const data=snap.val();
+  if(data) Object.entries(data).forEach(([id,ad])=>{
+    if(now-ad.createdAt>ONE_MONTH) del.push(id);
+    else newAds.push({id,...ad});
+  });
+  // Skip re-render if count same and top id same (no real change)
+  newAds.sort((a,b)=>b.createdAt-a.createdAt);
+  const noChange = allAds.length===newAds.length && allAds[0]?.id===newAds[0]?.id && allAds[0]?.views===newAds[0]?.views;
+  allAds=newAds;
+  del.forEach(id=>window._remove(window._ref(window._db,'ads/'+id)));
+  try{ localStorage.setItem('dcb_ads_cache',JSON.stringify(allAds.map(a=>({...a,photos:a.photos?[a.photos[0]]:[]})))); }catch{}
+  if(!noChange){ renderAds(allAds); updateStats(); }
+}
+
+function loadLocal(){
+  try{ allAds=JSON.parse(localStorage.getItem('dcb_ads')||'[]').filter(a=>Date.now()-a.createdAt<ONE_MONTH); }catch{ allAds=[]; }
+  renderAds(allAds); updateStats();
+}
+function saveLocal(){ localStorage.setItem('dcb_ads',JSON.stringify(allAds)); }
+
+function updateStats(){
+  const today=new Date().setHours(0,0,0,0);
+  document.getElementById('stTotal').textContent=allAds.length;
+  document.getElementById('stToday').textContent=allAds.filter(a=>a.createdAt>=today).length;
+  document.getElementById('stMine').textContent=currentUser?allAds.filter(a=>a.userId===currentUser.id).length:0;
+  applyFilters();
+}
+
+// ════════════════════════════════════════════════
+// FILTERS & RENDER
+// ════════════════════════════════════════════════
+function setCat(cat){
+  _filterCat=cat;
+  document.querySelectorAll('#catBar .chip').forEach(b=>b.classList.toggle('on',
+    (cat===''&&b.textContent.includes('Hamısı'))||(cat!==''&&b.textContent.includes(cat))));
+  applyFilters();
+}
+function setCity(city){
+  _filterCity=city;
+  document.querySelectorAll('#cityBar .chip').forEach(b=>b.classList.toggle('on',
+    (city===''&&b.textContent.includes('Hamısı'))||(city!==''&&b.textContent.includes(city))));
+  applyFilters();
+}
+function setSort(mode){
+  _sortMode=mode; _favsOnly=false;
+  ['New','Cheap','Exp','Views','Fav'].forEach(s=>document.getElementById('srt'+s)?.classList.toggle('on',mode===s.toLowerCase()));
+  applyFilters();
+}
+
+function applyFilters(){
+  if(!allAds.length&&document.querySelector('.sk-card')) return;
+  let ads=[...allAds];
+  const q=(document.getElementById('searchIn')?.value||'').toLowerCase().trim();
+  if(_favsOnly){ const f=getFavs(); ads=ads.filter(a=>f.includes(a.id)); }
+  if(_filterCat) ads=ads.filter(a=>a.cat===_filterCat);
+  if(_filterCity) ads=ads.filter(a=>a.city===_filterCity);
+  if(q) ads=ads.filter(a=>a.name.toLowerCase().includes(q)||(a.note&&a.note.toLowerCase().includes(q)));
+  if(_sortMode==='cheap') ads.sort((a,b)=>a.price-b.price);
+  else if(_sortMode==='exp') ads.sort((a,b)=>b.price-a.price);
+  else if(_sortMode==='views') ads.sort((a,b)=>(b.views||0)-(a.views||0));
+  else ads.sort((a,b)=>b.createdAt-a.createdAt);
+  renderAds(ads);
+}
+
+function renderAds(ads){
+  const g=document.getElementById('adsGrid');
+  const now=Date.now(), dayAgo=now-86400000;
+  const favs=getFavs();
+  if(!ads.length){
+    const hasFilter=_filterCat||_filterCity||_favsOnly;
+    g.innerHTML=`<div class="empty"><span class="empty-icon">${hasFilter?'🔍':'🎲'}</span>
+      <h3>${hasFilter?'Nəticə tapılmadı':'Hələ elan yoxdur'}</h3>
+      <p>${hasFilter?'Bu filtrdə elan yoxdur':'İlk elanı siz yerləşdirin!'}</p></div>`;
+    return;
+  }
+  g.innerHTML=ads.map((ad,i)=>{
+    const isNew=ad.createdAt>dayAgo&&!ad.sold;
+    const isMine=currentUser&&ad.userId===currentUser.id;
+    const favd=favs.includes(ad.id);
+    const mp=ad.thumb||(ad.photos&&ad.photos[0])||ad.photo||null;
+    const img=mp?`<img src="${esc(mp)}" loading="lazy" decoding="async" alt="${esc(ad.name)}">`:`<div class="ad-img-ph">🏎️</div>`;
+    return `<div class="ad-card${isMine?' mine':''}${ad.sold?' sold':''}" onclick="openDetail('${ad.id}')" style="animation-delay:${Math.min(i,8)*0.04}s">
+      <div class="ad-img-wrap">
+        ${img}
+        ${isNew?'<span class="badge badge-new">YENİ</span>':''}
+        ${isMine?'<span class="badge badge-mine">MƏNİM</span>':''}
+        ${ad.sold?'<div class="badge-sold">SATILDI</div>':''}
+        <button class="fav-btn${favd?' on':''}" onclick="toggleFav('${ad.id}',event)">${favd?'❤️':'🤍'}</button>
+        ${ad.views?`<span class="views-badge">👁 ${ad.views}</span>`:''}
+      </div>
+      <div class="ad-body">
+        ${ad.cat?`<div class="ad-cat">${esc(ad.cat)}${ad.city?' · '+esc(ad.city):''}</div>`:''}
+        <div class="ad-name">${esc(ad.name)}</div>
+        <div class="ad-price${ad.sold?' sold-p':''}">${fmtPrice(ad.price)} ₼</div>
+        <div class="ad-time">${timeAgo(ad.createdAt)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+// ADD AD
+// ════════════════════════════════════════════════
+function onAddClick(){ requireAuth(()=>{ resetAddForm(); openOverlay('addModal'); }); }
+function closeAdd(){ closeOverlay('addModal'); resetAddForm(); }
+function resetAddForm(){
+  ['adName','adPrice','adContact','adNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('adCat').value=''; document.getElementById('adCity').value='';
+  document.getElementById('thumbsWrap').style.display='none';
+  document.getElementById('thumbsList').innerHTML='';
+  document.getElementById('photoIn').value='';
+  _photos=[];
+  _photoFiles=[];
+}
+
+function onPhotos(input){
+  const files=[...input.files].filter(f=>f.type.startsWith('image/'));
+  files.forEach(file=>{
+    if(_photos.length>=8){ showToast('⚠️ Max 8 şəkil','err'); return; }
+    _photoFiles.push(file);
+    const r=new FileReader();
+    r.onload=e=>{ _photos.push(e.target.result); renderThumbs(); };
+    r.readAsDataURL(file);
+  });
+  input.value='';
+}
+function renderThumbs(){
+  const w=document.getElementById('thumbsWrap'), l=document.getElementById('thumbsList');
+  w.style.display=_photos.length?'block':'none';
+  l.innerHTML=_photos.map((src,i)=>`
+    <div class="thumb${i===0?' main-th':''}">
+      <img src="${src}" alt="">
+      ${i===0?'<div class="main-lbl">ANA</div>':''}
+      <button class="thumb-del" onclick="removeThumb(${i})">✕</button>
+    </div>`).join('');
+}
+function removeThumb(i){ _photos.splice(i,1); renderThumbs(); }
+
+async function submitAd(){
+  if(!currentUser){ openAuth(); return; }
+  if(isBanned(currentUser.id)&&!currentUser.isAdmin){ showToast('🚫 Hesabınız bloklanıb','err'); return; }
+  const name=document.getElementById('adName').value.trim();
+  const priceStr=document.getElementById('adPrice').value;
+  const cat=document.getElementById('adCat').value;
+  const city=document.getElementById('adCity').value;
+  const contact=document.getElementById('adContact').value.trim();
+  const note=document.getElementById('adNote').value.trim();
+  if(!name){ showToast('⚠️ Model adı daxil edin','err'); return; }
+  if(!priceStr||isNaN(parseFloat(priceStr))){ showToast('⚠️ Qiymət daxil edin','err'); return; }
+  if(!cat){ showToast('⚠️ Kateqoriya seçin','err'); return; }
+  if(hasBanned(name)||(note&&hasBanned(note))){ showToast('🚫 İcazəsiz söz var','err'); return; }
+  const btn=document.getElementById('btnAdd');
+  btn.disabled=true; btn.textContent='YÜKLƏNİR...';
+  // Compress photos
+  // Upload all photos to Cloudinary
+  let photos=[], thumb=null;
+  btn.textContent='ŞƏKİLLƏR YÜKLƏNİR...';
+  try {
+    const uploaded = await Promise.all(_photoFiles.map(f=>uploadToCloudinary(f)));
+    photos = uploaded.map(u=>u.url);
+    thumb = uploaded[0]?.thumb || null;
+  } catch(e) {
+    // Fallback: compress locally if Cloudinary fails
+    photos = await Promise.all(_photos.map(src=>compressImg(src,500,0.60)));
+    thumb = photos[0]||null;
+  }
+  const ad={name,price:parseFloat(priceStr),photos,thumb:thumb||null,contact:contact||null,note:note||null,
+    cat:cat||null,city:city||null,sold:false,views:0,
+    createdAt:Date.now(),userId:currentUser.id,userName:currentUser.name};
+  if(useFirebase){
+    try{ await window._push(window._ref(window._db,'ads'),ad); }
+    catch(e){ showToast('❌ Xəta baş verdi','err'); btn.disabled=false; btn.textContent='ELAN YERLƏŞDİR'; return; }
+  } else {
+    allAds.unshift({id:'l_'+Date.now(),...ad}); saveLocal(); renderAds(allAds); updateStats();
+  }
+  btn.disabled=false; btn.textContent='ELAN YERLƏŞDİR';
+  closeAdd(); showToast('✅ Elan yerləşdirildi!','success');
+}
+
+// Compress image to max 600px
+// Upload to Cloudinary, returns {url, thumb} 
+async function uploadToCloudinary(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('upload_preset', UPLOAD_PRESET);
+  fd.append('folder', 'diecastbazar');
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+    method:'POST', body:fd
+  });
+  const data = await res.json();
+  if(!data.secure_url) throw new Error('Upload failed');
+  // Return both full URL and auto thumbnail URL
+  const url = data.secure_url;
+  // Cloudinary auto-generates thumbnails via URL transformation
+  const thumb = url.replace('/upload/', '/upload/w_300,h_300,c_fill,q_auto,f_auto/');
+  return { url, thumb };
+}
+
+// Keep compressImg for local fallback only
+function compressImg(src, maxPx=400, quality=0.6){
+  return new Promise(res=>{
+    const img=new Image(); img.src=src;
+    img.onload=()=>{
+      let w=img.width, h=img.height;
+      if(w>maxPx||h>maxPx){ const r=Math.min(maxPx/w,maxPx/h); w=Math.round(w*r); h=Math.round(h*r); }
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      res(c.toDataURL('image/jpeg',quality));
+    };
+    img.onerror=()=>res(src);
+  });
+}
+
+// ════════════════════════════════════════════════
+// DETAIL
+// ════════════════════════════════════════════════
+function openDetail(id){
+  const ad=allAds.find(a=>a.id===id); if(!ad) return;
+  incrementViews(id);
+  const now=Date.now();
+  const expLeft=ONE_MONTH-(now-ad.createdAt);
+  const daysLeft=Math.max(0,Math.ceil(expLeft/86400000));
+  const pct=Math.max(0,Math.min(100,(expLeft/ONE_MONTH)*100));
+  const isMine=currentUser&&ad.userId===currentUser.id;
+  const favd=isFav(id);
+  const photos=(ad.photos&&ad.photos.length?ad.photos:(ad.photo?[ad.photo]:[]));
+  _detailPhotos=photos; _detailIdx=0;
+
+  const galHtml=photos.length?`
+    <div class="gal-wrap">
+      <img class="gal-main" id="galMain" src="${esc(photos[0])}" onclick="openLb(0)" alt="">
+      ${photos.length>1?`<button class="gal-nav prev" onclick="galNav(-1)">‹</button><button class="gal-nav next" onclick="galNav(1)">›</button>`:''}
+    </div>
+    ${photos.length>1?`<div class="gal-dots">${photos.map((_,i)=>`<div class="gal-dot${i===0?' on':''}" onclick="galGoto(${i})"></div>`).join('')}</div>`:''}
+    ${photos.length>1?`<div class="gal-thumbs">${photos.map((s,i)=>`<div class="gal-thumb${i===0?' on':''}" onclick="galGoto(${i})"><img src="${esc(s)}" alt="" loading="lazy"></div>`).join('')}</div>`:''}
+  `:`<div class="gal-ph">🏎️</div>`;
+
+  document.getElementById('detailContent').innerHTML=`
+    <div class="handle"></div>
+    ${galHtml}
+    <div class="det-body">
+      ${ad.sold?'<div style="background:rgba(232,0,13,.1);border:1px solid rgba(232,0,13,.3);border-radius:8px;padding:8px 12px;text-align:center;font-family:Bebas Neue,sans-serif;letter-spacing:2px;color:var(--red);margin-bottom:10px">✅ BU ELAN SATILDI</div>':''}
+      ${ad.cat?`<div style="font-size:10px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;margin-bottom:3px">${esc(ad.cat)}${ad.city?' · '+esc(ad.city):''}</div>`:''}
+      <div class="det-name">${esc(ad.name)}</div>
+      <div class="det-price${ad.sold?' sold-p':''}">${fmtPrice(ad.price)} ₼
+        <span style="font-family:'Barlow',sans-serif;font-size:12px;opacity:.5;letter-spacing:0"> · 👁 ${(ad.views||0)}</span>
+      </div>
+      <div class="act-grid">
+        <button class="act-btn fav-a${favd?' on':''}" id="detFavBtn" onclick="toggleFav('${id}',event)">${favd?'❤️ Sevimlidən çıxar':'🤍 Sevimlilərə əlavə et'}</button>
+        <button class="act-btn grn" onclick="sendTakas('${id}')">🔄 Takas Təklif Et</button>
+        ${isMine?`<button class="act-btn ylw" onclick="bumpAd('${id}')">📌 Yuxarı Çək</button>`:''}
+        ${isMine?`<button class="act-btn" onclick="openEdit('${id}')" style="border-color:rgba(255,107,0,.4);color:var(--orange)">✏️ Redaktə Et</button>`:''}
+      </div>
+      <div class="det-meta">
+        <div class="det-row"><span class="lbl">👤 Satıcı</span><span class="val link-val" onclick="closeOverlay('detailModal');openProfile('${esc(ad.userId)}')">${esc(ad.userName||'Anonim')} ↗</span></div>
+        <div class="det-row"><span class="lbl">📅 Tarix</span><span class="val">${new Date(ad.createdAt).toLocaleDateString('az-AZ')}</span></div>
+        <div class="det-row"><span class="lbl">⏳ Qalıb</span><span class="val">${daysLeft} gün</span></div>
+        ${ad.contact?`<div class="det-row"><span class="lbl">📞 Əlaqə</span><span class="val">${esc(ad.contact)}</span></div>`:''}
+        ${ad.note?`<div class="det-row"><span class="lbl">📝 Qeyd</span><span class="val">${esc(ad.note)}</span></div>`:''}
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:4px">Elanın ömrü</div>
+      <div class="exp-bar"><div class="exp-fill" style="width:${pct}%"></div></div>
+      ${isMine?`<button class="btn-danger" onclick="deleteAd('${id}')">🗑️ Elanı Sil</button>`:''}
+      <div class="cmts-title" style="margin-top:16px">💬 Şərhlər</div>
+      <div id="cmtsList" style="min-height:30px">⏳</div>
+      <div class="cmt-row">
+        <input class="cmt-input" id="cmtInput" placeholder="Sual və ya şərh..." maxlength="300" onkeydown="if(event.key==='Enter')sendCmt('${id}')">
+        <button class="cmt-send" onclick="sendCmt('${id}')">➤</button>
+      </div>
+      <button class="btn-sec" onclick="closeOverlay('detailModal')" style="margin-top:12px">Bağla</button>
+    </div>`;
+  openOverlay('detailModal');
+  loadCmts(id);
+}
+
+// Gallery
+function galNav(dir){ galGoto((_detailIdx+dir+_detailPhotos.length)%_detailPhotos.length); }
+function galGoto(i){
+  _detailIdx=i;
+  const m=document.getElementById('galMain'); if(m) m.src=_detailPhotos[i];
+  document.querySelectorAll('.gal-dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+  document.querySelectorAll('.gal-thumb').forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+
+// Views
+function incrementViews(id){
+  if(!useFirebase) return;
+  const ad=allAds.find(a=>a.id===id); if(!ad) return;
+  window._dbSet(window._ref(window._db,'ads/'+id+'/views'),(ad.views||0)+1).catch(()=>{});
+}
+
+// Bump
+async function bumpAd(id){
+  if(!currentUser) return;
+  const ad=allAds.find(a=>a.id===id); if(!ad||ad.userId!==currentUser.id) return;
+  if(useFirebase) await window._dbSet(window._ref(window._db,'ads/'+id+'/createdAt'),Date.now());
+  else{ const a=allAds.find(x=>x.id===id); if(a){a.createdAt=Date.now(); saveLocal();} }
+  showToast('📌 Elan yuxarı çəkildi!','success');
+  closeOverlay('detailModal');
+}
+
+// Takas
+function sendTakas(id){
+  const ad=allAds.find(a=>a.id===id); if(!ad) return;
+  requireAuth(()=>{
+    const msg=prompt(`🔄 "${ad.name}" üçün takas təklifi:\n\nNəyi təklif edirsiniz?`);
+    if(!msg?.trim()) return;
+    sendCmt(id,'🔄 Takas: '+msg.trim());
+    showToast('🔄 Takas göndərildi!','success');
+  });
+}
+
+// Delete
+async function deleteAd(id){
+  if(!currentUser) return;
+  const ad=allAds.find(a=>a.id===id);
+  if(!ad||(ad.userId!==currentUser.id&&!currentUser.isAdmin)){ showToast('🚫 İcazəniz yoxdur','err'); return; }
+  if(!confirm('Bu elanı silmək istəyirsiniz?')) return;
+  if(useFirebase) await window._remove(window._ref(window._db,'ads/'+id));
+  else{ allAds=allAds.filter(a=>a.id!==id); saveLocal(); renderAds(allAds); updateStats(); }
+  showToast('🗑️ Elan silindi','');
+  closeOverlay('detailModal');
+}
+
+// ════════════════════════════════════════════════
+// EDIT
+// ════════════════════════════════════════════════
+function openEdit(id){
+  const ad=allAds.find(a=>a.id===id); if(!ad) return;
+  document.getElementById('eId').value=id;
+  document.getElementById('eName').value=ad.name;
+  document.getElementById('ePrice').value=ad.price;
+  document.getElementById('eCat').value=ad.cat||'';
+  document.getElementById('eContact').value=ad.contact||'';
+  document.getElementById('eNote').value=ad.note||'';
+  const tog=document.getElementById('eSoldTog'); tog.className='tog'+(ad.sold?' on':'');
+  closeOverlay('detailModal');
+  openOverlay('editModal');
+}
+async function saveEdit(){
+  const id=document.getElementById('eId').value;
+  const name=document.getElementById('eName').value.trim();
+  const price=parseFloat(document.getElementById('ePrice').value);
+  const cat=document.getElementById('eCat').value;
+  const contact=document.getElementById('eContact').value.trim();
+  const note=document.getElementById('eNote').value.trim();
+  const sold=document.getElementById('eSoldTog').classList.contains('on');
+  if(!name){ showToast('⚠️ Ad daxil edin','err'); return; }
+  if(isNaN(price)){ showToast('⚠️ Qiymət daxil edin','err'); return; }
+  const updates={name,price,cat,contact:contact||null,note:note||null,sold};
+  if(useFirebase){
+    for(const [k,v] of Object.entries(updates)) await window._dbSet(window._ref(window._db,'ads/'+id+'/'+k),v);
+  } else {
+    const a=allAds.find(x=>x.id===id); if(a) Object.assign(a,updates);
+    saveLocal(); renderAds(allAds); updateStats();
+  }
+  showToast('✅ Elan yeniləndi!','success');
+  closeOverlay('editModal');
+}
+
+// ════════════════════════════════════════════════
+// PROFILE
+// ════════════════════════════════════════════════
+function openProfile(userId){
+  const userAds=allAds.filter(a=>a.userId===userId);
+  const first=userAds[0];
+  const uName=esc(first?.userName||currentUser?.name||'İstifadəçi');
+  const isMe=currentUser&&userId===currentUser.id;
+  const isAdm=currentUser?.isAdmin;
+  const soldAds=userAds.filter(a=>a.sold);
+  const activeAds=userAds.filter(a=>!a.sold);
+  const views=userAds.reduce((s,a)=>s+(a.views||0),0);
+  const favCount=getFavs().length;
+
+  // Collect all comments on this user's ads from Firebase (async)
+  // We render the tab panel with a loading state, then fill in
+  document.getElementById('profileContent').innerHTML=`
+    <div class="handle"></div>
+    <div class="profile-cover">
+      <div class="profile-cover-pattern"></div>
+    </div>
+    <div class="profile-hdr">
+      <div class="profile-av-wrap">
+        <div class="profile-av${isAdm&&isMe?' admin-av':''}">${uName.charAt(0).toUpperCase()}</div>
+        <div class="profile-av-badge">✓</div>
+      </div>
+      <div class="profile-name-row">
+        <div class="profile-name">${uName}</div>
+        ${isMe?'<span class="profile-badge-me">SİZ</span>':''}
+        ${isAdm&&isMe?'<span class="profile-badge-admin">👑 ADMİN</span>':''}
+      </div>
+      <div class="profile-meta">
+        <span>🏎️ DieCastBazar</span>
+        <div class="profile-meta-dot"></div>
+        <span>${userAds.length} elan</span>
+        <div class="profile-meta-dot"></div>
+        <span>Kolleksioner</span>
+      </div>
+    </div>
+
+    <div class="pstats">
+      <div class="pstat">
+        <span class="pico">📦</span>
+        <div class="pn">${activeAds.length}</div>
+        <div class="pl">Aktiv</div>
+      </div>
+      <div class="pstat">
+        <span class="pico">✅</span>
+        <div class="pn">${soldAds.length}</div>
+        <div class="pl">Satıldı</div>
+      </div>
+      <div class="pstat">
+        <span class="pico">👁</span>
+        <div class="pn">${views}</div>
+        <div class="pl">Baxış</div>
+      </div>
+      ${isMe?`<div class="pstat">
+        <span class="pico">❤️</span>
+        <div class="pn">${favCount}</div>
+        <div class="pl">Sevimli</div>
+      </div>`:`<div class="pstat">
+        <span class="pico">🏷️</span>
+        <div class="pn">${userAds.length}</div>
+        <div class="pl">Cəmi</div>
+      </div>`}
+    </div>
+
+    ${isMe?`<div class="profile-action-bar">
+      <button class="btn-main" style="font-size:14px;padding:9px 12px" onclick="closeOverlay('profileModal');onAddClick()">+ Yeni Elan</button>
+      <button class="btn-danger" style="flex:none;padding:9px 14px;margin-top:0" onclick="doLogout()">🚪 Çıxış</button>
+    </div>`:''}
+
+    <div class="profile-tabs">
+      <button class="ptab on" onclick="switchPTab(0)" id="ptab0">
+        <span class="ptab-ico">🏎️</span>Elanlar
+      </button>
+      <button class="ptab" onclick="switchPTab(1)" id="ptab1">
+        <span class="ptab-ico">💬</span>Şərhlər
+      </button>
+      ${isMe?`<button class="ptab" onclick="switchPTab(2)" id="ptab2">
+        <span class="ptab-ico">🔄</span>Təkliflər
+      </button>`:''}
+      ${isMe&&soldAds.length?`<button class="ptab" onclick="switchPTab(3)" id="ptab3">
+        <span class="ptab-ico">✅</span>Satışlar
+      </button>`:''}
+    </div>
+
+    <!-- TAB 0: Elanlar (active ads) -->
+    <div class="ptab-panel on" id="ppanel0">
+      ${activeAds.length?`<div class="profile-ads-grid">
+        ${activeAds.map(ad=>{
+          const mp=(ad.photos&&ad.photos[0])||ad.photo||null;
+          return `<div class="ad-card" onclick="closeOverlay('profileModal');setTimeout(()=>openDetail('${ad.id}'),200)">
+            <div class="ad-img-wrap" style="aspect-ratio:1">
+              ${mp?`<img src="${esc(mp)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:'<div class="ad-img-ph">🏎️</div>'}
+            </div>
+            <div class="ad-body">
+              <div class="ad-cat">${esc(ad.cat||'')}${ad.city?' · '+esc(ad.city):''}</div>
+              <div class="ad-name">${esc(ad.name)}</div>
+              <div class="ad-price">${fmtPrice(ad.price)} ₼</div>
+              <div class="ad-time">${timeAgo(ad.createdAt)}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`:`<div class="profile-empty">
+        <span class="profile-empty-ico">📭</span>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-size:15px">Aktiv elan yoxdur</p>
+      </div>`}
+    </div>
+
+    <!-- TAB 1: Şərhlər -->
+    <div class="ptab-panel" id="ppanel1">
+      <div class="profile-cmts-list" id="profileCmtsList">
+        <div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">⏳ Şərhlər yüklənir...</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Təkliflər (Takas) -->
+    ${isMe?`<div class="ptab-panel" id="ppanel2">
+      <div id="profileOffersList">
+        <div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">⏳ Təkliflər yüklənir...</div>
+      </div>
+    </div>`:''}
+
+    <!-- TAB 3: Satışlar -->
+    ${isMe&&soldAds.length?`<div class="ptab-panel" id="ppanel3">
+      <div class="profile-ads-grid">
+        ${soldAds.map(ad=>{
+          const mp=(ad.photos&&ad.photos[0])||ad.photo||null;
+          return `<div class="ad-card sold" onclick="closeOverlay('profileModal');setTimeout(()=>openDetail('${ad.id}'),200)">
+            <div class="ad-img-wrap" style="aspect-ratio:1">
+              ${mp?`<img src="${esc(mp)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:'<div class="ad-img-ph">🏎️</div>'}
+              <div class="badge-sold">SATILDI</div>
+            </div>
+            <div class="ad-body">
+              <div class="ad-name">${esc(ad.name)}</div>
+              <div class="ad-price sold-p">${fmtPrice(ad.price)} ₼</div>
+              <div class="ad-time">${timeAgo(ad.createdAt)}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`:''}
+
+    <div style="padding:0 14px 20px;margin-top:4px">
+      <button class="btn-sec" onclick="closeOverlay('profileModal')">Bağla</button>
+    </div>`;
+
+  openOverlay('profileModal');
+
+  // Async: load comments for this user's ads
+  loadProfileComments(userId, userAds, isMe);
+}
+
+function switchPTab(idx){
+  document.querySelectorAll('.ptab').forEach((t,i)=>t.classList.toggle('on',i===idx));
+  document.querySelectorAll('.ptab-panel').forEach((p,i)=>p.classList.toggle('on',i===idx));
+}
+
+function loadProfileComments(userId, userAds, isMe){
+  if(!userAds.length){
+    const el=document.getElementById('profileCmtsList');
+    if(el) el.innerHTML=`<div class="profile-empty"><span class="profile-empty-ico">💬</span><p style="font-family:'Barlow Condensed',sans-serif;font-size:15px">Hələ şərh yoxdur</p></div>`;
+    return;
+  }
+
+  if(!useFirebase){
+    try{
+      const allCmts=JSON.parse(localStorage.getItem('dcb_cmts')||'{}');
+      renderProfileComments(allCmts, userAds, isMe);
+    }catch{
+      const el=document.getElementById('profileCmtsList');
+      if(el) el.innerHTML=`<div class="profile-empty"><span class="profile-empty-ico">💬</span><p style="font-family:'Barlow Condensed',sans-serif;font-size:15px">Şərh yoxdur</p></div>`;
+    }
+    return;
+  }
+
+  // Firebase: load comments for all user ads in parallel (max 5 to avoid overload)
+  const adsToCheck=userAds.slice(0,10);
+  const results={};
+  let done=0;
+  if(!adsToCheck.length) return;
+
+  adsToCheck.forEach(ad=>{
+    window._dbGet(window._ref(window._db,'comments/'+ad.id)).then(snap=>{
+      if(snap.val()) results[ad.id]=snap.val();
+      done++;
+      if(done===adsToCheck.length) renderProfileComments(results, userAds, isMe);
+    }).catch(()=>{
+      done++;
+      if(done===adsToCheck.length) renderProfileComments(results, userAds, isMe);
+    });
+  });
+}
+
+function renderProfileComments(allCmts, userAds, isMe){
+  const cmtEl=document.getElementById('profileCmtsList');
+  const offersEl=document.getElementById('profileOffersList');
+
+  const adMap={};
+  userAds.forEach(a=>adMap[a.id]=a);
+
+  // Collect all comments & offers
+  const allComments=[], allOffers=[];
+  Object.entries(allCmts).forEach(([adId, cmtsObj])=>{
+    const ad=adMap[adId]; if(!ad) return;
+    Object.values(cmtsObj).forEach(c=>{
+      const isOffer=c.text&&c.text.startsWith('🔄 Takas:');
+      const item={...c, adId, adName:ad.name};
+      if(isOffer) allOffers.push(item);
+      else allComments.push(item);
+    });
+  });
+
+  // Sort newest first
+  allComments.sort((a,b)=>b.createdAt-a.createdAt);
+  allOffers.sort((a,b)=>b.createdAt-a.createdAt);
+
+  if(cmtEl){
+    if(!allComments.length){
+      cmtEl.innerHTML=`<div class="profile-empty"><span class="profile-empty-ico">💬</span><p style="font-family:'Barlow Condensed',sans-serif;font-size:15px">Elanlarınıza şərh yoxdur</p></div>`;
+    } else {
+      cmtEl.innerHTML=allComments.slice(0,30).map(c=>`
+        <div class="profile-cmt-card">
+          <div class="profile-cmt-top">
+            <div class="profile-cmt-ad-name" onclick="closeOverlay('profileModal');setTimeout(()=>openDetail('${c.adId}'),200)">${esc(c.adName)} ↗</div>
+            <div class="profile-cmt-time">${timeAgo(c.createdAt)}</div>
+          </div>
+          <div class="profile-cmt-author">
+            <span style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-family:'Bebas Neue',sans-serif">${esc(c.userName||'?').charAt(0)}</span>
+            ${esc(c.userName||'Anonim')}
+          </div>
+          <div class="profile-cmt-text">${esc(c.text)}</div>
+        </div>`).join('');
+    }
+  }
+
+  if(offersEl && isMe){
+    if(!allOffers.length){
+      offersEl.innerHTML=`<div class="profile-empty"><span class="profile-empty-ico">🔄</span><p style="font-family:'Barlow Condensed',sans-serif;font-size:15px">Hələ takas təklifi yoxdur</p><p style="font-size:12px;color:var(--muted);margin-top:4px">Elanlarınıza gələn takas təklifləri burada görünəcək</p></div>`;
+    } else {
+      offersEl.innerHTML=allOffers.slice(0,30).map(o=>{
+        const offerText=o.text.replace('🔄 Takas: ','');
+        return `<div class="profile-offer-card">
+          <div class="profile-offer-header">
+            <div class="profile-offer-ico">🔄</div>
+            <div>
+              <div class="profile-offer-adname" style="cursor:pointer" onclick="closeOverlay('profileModal');setTimeout(()=>openDetail('${o.adId}'),200)">${esc(o.adName)} ↗</div>
+              <div class="profile-offer-meta">👤 ${esc(o.userName||'Anonim')}</div>
+            </div>
+          </div>
+          <div class="profile-offer-msg">${esc(offerText)}</div>
+          <div class="profile-offer-time">${timeAgo(o.createdAt)}</div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+function doLogout(){
+  if(!confirm('Çıxış etmək istəyirsiniz?')) return;
+  localStorage.removeItem('dcb_user');
+  currentUser=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('userAv').textContent='?';
+  document.getElementById('userNm').textContent='Giriş';
+  document.getElementById('adminBtn').style.display='none';
+  closeOverlay('profileModal');
+  openAuth('login');
+}
+
+// ════════════════════════════════════════════════
+// COMMENTS
+// ════════════════════════════════════════════════
+function loadCmts(adId){
+  const el=document.getElementById('cmtsList'); if(!el) return;
+  if(useFirebase){
+    window._onValue(window._ref(window._db,'comments/'+adId),snap=>{
+      if(!document.getElementById('cmtsList')) return;
+      renderCmts(snap.val());
+    });
+  } else {
+    try{ const all=JSON.parse(localStorage.getItem('dcb_cmts')||'{}'); renderCmts(all[adId]||null); }catch{ renderCmts(null); }
+  }
+}
+function renderCmts(data){
+  const el=document.getElementById('cmtsList'); if(!el) return;
+  if(!data){ el.innerHTML='<div style="font-size:12px;color:var(--muted);padding:4px 0">Hələ şərh yoxdur.</div>'; return; }
+  const items=Object.values(data).sort((a,b)=>a.createdAt-b.createdAt);
+  el.innerHTML=items.map(c=>`
+    <div class="cmt-item">
+      <div class="cmt-av">${esc(c.userName||'?').charAt(0)}</div>
+      <div class="cmt-body">
+        <div class="cmt-author">${esc(c.userName||'Anonim')}</div>
+        <div class="cmt-text">${esc(c.text)}</div>
+        <div class="cmt-time">${timeAgo(c.createdAt)}</div>
+      </div>
+    </div>`).join('');
+}
+async function sendCmt(adId, customText){
+  requireAuth(async()=>{
+    const input=document.getElementById('cmtInput');
+    const text=customText||(input?.value.trim());
+    if(!text) return;
+    if(hasBanned(text)){ showToast('🚫 İcazəsiz söz var','err'); return; }
+    const cmt={text,userName:currentUser.name,userId:currentUser.id,createdAt:Date.now()};
+    if(useFirebase) await window._push(window._ref(window._db,'comments/'+adId),cmt);
+    else{
+      try{
+        const all=JSON.parse(localStorage.getItem('dcb_cmts')||'{}');
+        if(!all[adId]) all[adId]={};
+        all[adId]['c_'+Date.now()]=cmt;
+        localStorage.setItem('dcb_cmts',JSON.stringify(all));
+        renderCmts(all[adId]);
+      }catch{}
+    }
+    if(input) input.value='';
+  });
+}
+
+// ════════════════════════════════════════════════
+// LIGHTBOX
+// ════════════════════════════════════════════════
+function openLb(idx){
+  _lbPhotos=_detailPhotos; _lbIdx=idx;
+  document.getElementById('lbImg').src=_lbPhotos[idx];
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLb(){ document.getElementById('lightbox').classList.remove('open'); }
+function lbNav(dir){ _lbIdx=(_lbIdx+dir+_lbPhotos.length)%_lbPhotos.length; document.getElementById('lbImg').src=_lbPhotos[_lbIdx]; }
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key==='ArrowRight') lbNav(1);
+    if(e.key==='ArrowLeft') lbNav(-1);
+    if(e.key==='Escape') closeLb();
+  }
+});
+
+// ════════════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════════════
+function openAdmin(){
+  if(!currentUser?.isAdmin) return;
+  renderAdmin();
+  openOverlay('adminModal');
+}
+function renderAdmin(q=''){
+  const banned=getBanned();
+  const usersMap={};
+  allAds.forEach(a=>{ if(!usersMap[a.userId]) usersMap[a.userId]={id:a.userId,name:a.userName||'Anonim',ads:0}; usersMap[a.userId].ads++; });
+  let ads=[...allAds].sort((a,b)=>b.createdAt-a.createdAt);
+  if(q) ads=ads.filter(a=>a.name.toLowerCase().includes(q.toLowerCase())||(a.userName||'').toLowerCase().includes(q.toLowerCase()));
+
+  document.getElementById('adminContent').innerHTML=`
+    <div class="handle"></div>
+    <div class="admin-hdr">
+      <div class="admin-icon-box">👑</div>
+      <div><div class="admin-title">Admin Panel</div><div style="font-size:11px;color:var(--muted)">DieCastBazar idarəetmə</div></div>
+    </div>
+    <div class="astats">
+      <div class="astat"><div class="an">${allAds.length}</div><div class="al">Elan</div></div>
+      <div class="astat"><div class="an">${Object.keys(usersMap).length}</div><div class="al">İstifadəçi</div></div>
+      <div class="astat"><div class="an">${banned.length}</div><div class="al">Ban</div></div>
+    </div>
+    <div style="padding:12px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">🗑️ Elanları idarə et</div>
+      <input class="a-search" placeholder="Elan və ya istifadəçi axtar..." oninput="renderAdmin(this.value)" value="${esc(q)}">
+      ${ads.slice(0,40).map(ad=>{
+        const mp=(ad.photos&&ad.photos[0])||ad.photo||null;
+        return `<div class="a-row">
+          <div class="a-thumb">${mp?`<img src="${esc(mp)}">`:'<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px">🏎️</div>'}</div>
+          <div class="a-info">
+            <div class="a-name">${esc(ad.name)}</div>
+            <div class="a-meta">${fmtPrice(ad.price)} ₼ · ${esc(ad.userName||'Anonim')} · ${timeAgo(ad.createdAt)}${ad.sold?' · ✅':''}</div>
+          </div>
+          <button class="a-del" onclick="adminDel('${ad.id}')">🗑</button>
+        </div>`;
+      }).join('')}
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin:14px 0 8px">🚫 İstifadəçiləri idarə et</div>
+      ${Object.values(usersMap).map(u=>{
+        const ban=banned.includes(u.id);
+        return `<div class="u-row">
+          <div class="u-av${ban?' banned':''}">${u.name.charAt(0).toUpperCase()}</div>
+          <div class="u-info">
+            <div class="u-name">${esc(u.name)}${ban?' 🚫':''}</div>
+            <div class="u-meta">${u.ads} elan</div>
+          </div>
+          <button class="ban-btn ${ban?'unban':'ban'}" onclick="adminBan('${u.id}','${esc(u.name)}')">${ban?'Bərpa Et':'Ban Et'}</button>
+        </div>`;
+      }).join('')}
+      <button class="btn-sec" onclick="closeOverlay('adminModal')" style="margin-top:14px">Bağla</button>
+    </div>`;
+}
+async function adminDel(id){
+  if(!currentUser?.isAdmin) return;
+  if(!confirm('Bu elanı silmək istəyirsiniz?')) return;
+  if(useFirebase) await window._remove(window._ref(window._db,'ads/'+id));
+  else{ allAds=allAds.filter(a=>a.id!==id); saveLocal(); renderAds(allAds); updateStats(); }
+  showToast('🗑️ Elan silindi','');
+  renderAdmin();
+}
+function adminBan(uid,name){
+  if(!currentUser?.isAdmin) return;
+  const banned=getBanned(), i=banned.indexOf(uid);
+  const isBan=i!==-1;
+  if(!confirm(isBan?`${name} — bandan çıxarmaq?`:`${name} — ban etmək?`)) return;
+  if(isBan) banned.splice(i,1); else banned.push(uid);
+  saveBanned(banned);
+  showToast(isBan?'✅ Ban götürüldü':'🚫 İstifadəçi ban edildi', isBan?'success':'');
+  renderAdmin();
+}
+
+// ════════════════════════════════════════════════
+// OVERLAY CLICK TO CLOSE
+// ════════════════════════════════════════════════
+['addModal','detailModal','profileModal','editModal','adminModal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',function(e){ if(e.target===this) closeOverlay(id); });
+});
+document.getElementById('lightbox').addEventListener('click',function(e){ if(e.target===this||e.target.id==='lbImg'===false) closeLb(); });
+document.getElementById('authPopup').addEventListener('click',function(e){ if(e.target===this) closeAuthPopup(); });
+
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+loadTheme();
+loadUser();
+updateUserUI();
+showSkeletons(6);
+document.addEventListener('fbReady',()=>{
+  useFirebase=window._fbOK||false;
+  if(currentUser) startApp();
+  else { updateUserUI(); initData(); }
+});
+// Safety timeout — if fbReady never fires
+setTimeout(()=>{
+  if(!_appStarted){
+    useFirebase=window._fbOK||false;
+    if(currentUser) startApp();
+    else { updateUserUI(); initData(); }
+  }
+},800);
+</script>
+</body>
+</html>
